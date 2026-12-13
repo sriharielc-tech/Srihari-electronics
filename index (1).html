@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123c65">
+<title>Srihari Electronics | TV Service Manager</title>
+<style>
+:root{--navy:#123c65;--blue:#176ca6;--cyan:#e9f4fb;--bg:#f3f6fa;--ink:#15283a;--muted:#63768a;--line:#dce5ed;--white:#fff;--green:#147547;--orange:#a95b09;--red:#b33434}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(125deg,#102f50,#176ca6);color:white;padding:16px max(15px,env(safe-area-inset-left));padding-top:calc(16px + env(safe-area-inset-top));position:sticky;top:0;z-index:3;box-shadow:0 2px 12px #08274624}
+header h1{font-size:20px;margin:0}header p{margin:3px 0 0;font-size:12px;opacity:.88}
+main{max-width:1100px;margin:auto;padding:12px 12px 90px}
+nav{display:flex;gap:6px;overflow:auto;padding:4px 0 10px;position:sticky;top:70px;z-index:2;background:var(--bg)}
+nav button{white-space:nowrap;border:1px solid #d5e1ec;background:white;color:var(--navy);border-radius:11px;padding:10px 13px;font-weight:700;font-size:13px}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+section{display:none}section.active{display:block}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:0 0 12px;box-shadow:0 2px 7px #102f5010}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 9px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.metric .num{font-size:23px;font-weight:800;color:var(--navy);line-height:1.25}.metric .label{font-size:12px;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;font-weight:700;color:#43596e;margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid #cbd8e4;border-radius:9px;background:#fff;padding:11px 10px;font:inherit;font-size:15px;color:var(--ink}
+) ;}
+textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}
+.btn{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:750;background:var(--blue);color:white;cursor:pointer}
+.btn.secondary{background:#e7eff6;color:var(--navy)}.btn.danger{background:#b83d3d}.btn.green{background:#16824d}.btn.small{font-size:12px;padding:8px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.search{margin-bottom:10px}
+.record{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:#fff}
+.recordhead{display:flex;justify-content:space-between;gap:9px;align-items:flex-start}.recordhead strong{font-size:15px}
+.badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:25px;background:#e7eff7;color:#17527e;white-space:nowrap}
+.record p{font-size:13px;margin:7px 0;color:#364b5e}.muted{font-size:12px;color:var(--muted)}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}th{background:#eef4f8;color:#40566b}
+.notice{border-radius:10px;background:#fff7df;color:#72501a;padding:11px;font-size:12px;line-height:1.5;margin:8px 0}
+.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#0008;overflow:auto;padding:14px}.modal.show{display:block}.modalbox{background:white;max-width:700px;margin:15px auto;border-radius:14px;padding:15px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:380px){header h1{font-size:18px}.cards{grid-template-columns:1fr 1fr}.metric .num{font-size:20px}}
+@media print{body{background:white}header,nav,.no-print,.actions,.notice{display:none!important}main{padding:0}.panel{box-shadow:none;border:0}.record{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>📺 Srihari Electronics</h1><p>TV Service Manager · Repair Register · Stock · Accounts</p></header>
+<main>
+<nav id="nav">
+<button class="active" data-tab="dash">Dashboard</button><button data-tab="jobs">TV Service</button><button data-tab="stock">Parts Stock</button><button data-tab="accounts">Income / Expense</button><button data-tab="backup">Backup & Settings</button>
+</nav>
+<section id="dash" class="active">
+<div class="cards" id="metrics"></div>
+<div class="panel"><h2>Recent Service Jobs</h2><div id="recentJobs"></div></div>
+</section>
+<section id="jobs">
+<div class="panel">
+<h2 id="jobFormTitle">New TV Service Entry</h2><form id="jobForm"><input id="jobEditId" type="hidden">
+<div class="grid">
+<div class="field"><label>Customer Name *</label><input id="custName" required autocomplete="name"></div>
+<div class="field"><label>Mobile Number</label><input id="custPhone" inputmode="tel" autocomplete="tel"></div>
+<div class="field"><label>Customer Address</label><input id="custAddress"></div>
+<div class="field"><label>TV Brand</label><input id="tvBrand" placeholder="LG / Samsung / Sony"></div>
+<div class="field"><label>Model / Model No.</label><input id="tvModel"></div>
+<div class="field"><label>TV Size (inch)</label><input id="tvSize" inputmode="numeric"></div>
+<div class="field"><label>Serial Number</label><input id="tvSerial"></div>
+<div class="field"><label>Received Date *</label><input id="dateReceived" type="date" required></div>
+<div class="field"><label>Expected Delivery</label><input id="dateExpected" type="date"></div>
+<div class="field"><label>Status</label><select id="jobStatus"><option>Pending</option><option>Repairing</option><option>Ready</option><option>Delivered</option><option>Not Repairable</option></select></div>
+<div class="field full"><label>Fault / Customer Complaint</label><textarea id="jobFault" placeholder="Screen, sound, power, backlight, etc."></textarea></div>
+<div class="field"><label>Estimated Amount (₹)</label><input id="jobEstimate" type="number" min="0" step="1"></div>
+<div class="field"><label>Final Service Amount (₹)</label><input id="jobFinal" type="number" min="0" step="1"></div>
+<div class="field"><label>Amount Paid (₹)</label><input id="jobPaid" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>Delivered Date</label><input id="dateDelivered" type="date"></div>
+<div class="field full"><label>Parts Used / Changed</label><textarea id="jobParts" placeholder="Part name, quantity, replacement details, warranty notes"></textarea></div>
+<div class="field full"><label>Technician Notes</label><textarea id="jobNotes"></textarea></div>
+</div><div class="actions"><button class="btn" type="submit">Save Job</button><button class="btn secondary" type="button" id="clearJob">Clear Form</button></div>
+</form>
+</div>
+<div class="panel"><h2>All Service Records</h2><input id="jobSearch" class="search" placeholder="Search ID, customer, mobile, TV, fault..." autocomplete="off"><div id="jobRecords"></div></div>
+</section>
+<section id="stock">
+<div class="panel"><h2>Add Spare Part / Stock Movement</h2><form id="stockForm"><div class="grid">
+<div class="field"><label>Part Name *</label><input id="stockName" required></div><div class="field"><label>Part Number / Code</label><input id="stockCode"></div>
+<div class="field"><label>Opening Quantity</label><input id="stockOpening" type="number" min="0" value="0"></div><div class="field"><label>Purchase / Received Qty</label><input id="stockIn" type="number" min="0" value="0"></div>
+<div class="field"><label>Issued / Used Qty</label><input id="stockOut" type="number" min="0" value="0"></div><div class="field"><label>Unit Cost (₹)</label><input id="stockCost" type="number" min="0" value="0"></div>
+<div class="field"><label>Supplier</label><input id="stockSupplier"></div><div class="field"><label>Low Stock Alert Level</label><input id="stockAlert" type="number" min="0" value="1"></div>
+<div class="field full"><label>Notes</label><input id="stockNotes"></div>
+</div><div class="actions"><button class="btn">Save Stock Entry</button><button class="btn secondary" type="reset">Reset</button></div></form></div>
+<div class="panel"><h2>Inventory Overview</h2><input class="search" id="stockSearch" placeholder="Search parts / part number"><div id="stockTable" class="tablewrap"></div></div>
+</section>
+<section id="accounts">
+<div class="cards" id="accountMetrics"></div>
+<div class="panel"><h2>Record Income / Expense</h2><form id="accountForm"><div class="grid">
+<div class="field"><label>Type</label><select id="accountType"><option>Income</option><option>Expense</option></select></div><div class="field"><label>Amount (₹) *</label><input id="accountAmount" type="number" min="1" required></div>
+<div class="field"><label>Date *</label><input id="accountDate" type="date" required></div><div class="field"><label>Category</label><input id="accountCategory" placeholder="Service / Part purchase / Rent"></div><div class="field"><label>Related Service ID</label><input id="accountJobId"></div><div class="field"><label>Payment Mode</label><select id="accountMode"><option>Cash</option><option>UPI</option><option>Bank</option><option>Card</option><option>Other</option></select></div><div class="field full"><label>Notes</label><input id="accountNotes"></div>
+</div><div class="actions"><button class="btn">Add Transaction</button></div></form></div>
+<div class="panel"><h2>Transactions</h2><div id="accountTable" class="tablewrap"></div></div>
+</section>
+<section id="backup">
+<div class="panel"><h2>Data Backup & Restore</h2><div class="notice"><b>Important data safety:</b> records are saved in this browser on this device only. They do not automatically sync to other phones or the cloud. Regularly download a backup file and keep it in a safe place.</div>
+<div class="actions"><button class="btn green" id="backupBtn">Download Full Backup (JSON)</button><button class="btn secondary" id="csvBtn">Export Service Jobs (CSV)</button><button class="btn secondary" id="accountsCsvBtn">Export Transactions (CSV)</button><label class="btn secondary" style="display:inline-block">Import Backup JSON<input type="file" id="importFile" accept=".json,application/json" hidden></label></div>
+<p class="muted">Backup contains service jobs, inventory and transactions. Import replaces current app data; create a backup first.</div>
+<div class="panel"><h2>About</h2><p><b>Srihari Electronics TV Service Manager</b></p><p class="muted">Single-file mobile web app. Can be opened in Chrome and added to Home Screen. No login or cloud sync.</div>
+</section>
+</main>
+<div class="modal" id="billModal"><div class="modalbox"><div id="billContent"></div><div class="actions no-print"><button class="btn" onclick="window.print()">Print / Save PDF</button><button class="btn green" id="billWhatsApp">WhatsApp Bill Summary</button><button class="btn secondary" onclick="closeBill()">Close</button></div></div></div>
+<script>
+const STORAGE={jobs:'srihari_v3_jobs',stock:'srihari_v3_stock',accounts:'srihari_v3_accounts'};
+const read=k=>{try{return JSON.parse(localStorage.getItem(STORAGE[k])||'[]')}catch{return []}};
+const save=(k,v)=>localStorage.setItem(STORAGE[k],JSON.stringify(v));
+const today=()=>new Date().toISOString().slice(0,10);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tab(name){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(name).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+function jobBalance(j){return Math.max(0,Number(j.final||0)-Number(j.paid||0))}
+function statusCounts(){let jobs=read('jobs');return {all:jobs.length,pending:jobs.filter(j=>j.status==='Pending').length,repair:jobs.filter(j=>j.status==='Repairing').length,ready:jobs.filter(j=>j.status==='Ready').length,delivered:jobs.filter(j=>j.status==='Delivered').length,balance:jobs.reduce((a,j)=>a+jobBalance(j),0)}}
+function metricCard(label,value){return `<div class="metric"><div class="num">${esc(value)}</div><div class="label">${label}</div></div>`}
+function renderDashboard(){let c=statusCounts();document.getElementById('metrics').innerHTML=[metricCard('Total TVs / Jobs',c.all),metricCard('Pending',c.pending),metricCard('Repairing',c.repair),metricCard('Ready for Delivery',c.ready),metricCard('Delivered',c.delivered),metricCard('Outstanding Balance',money(c.balance))].join('');
+let recent=read('jobs').slice(0,8);document.getElementById('recentJobs').innerHTML=recent.map(j=>jobCard(j,true)).join('')||'<div class="empty">No jobs recorded yet.</div>'}
+function jobCard(j,compact=false){return `<div class="record"><div class="recordhead"><div><strong>${esc(j.id)} · ${esc(j.customer)}</strong><br><span class="muted">${esc(j.phone||'')} · ${esc(j.brand||'')} ${esc(j.model||'')} ${esc(j.size||'')} inch</span></div><span class="badge">${esc(j.status||'Pending')}</span></div><p><b>Fault:</b> ${esc(j.fault||'—')}</p><p><b>Received:</b> ${esc(j.received||'—')} · <b>Expected:</b> ${esc(j.expected||'—')}</p><p><b>Estimate:</b> ${money(j.estimate)} · <b>Final:</b> ${money(j.final)} · <b>Paid:</b> ${money(j.paid)} · <b>Due:</b> ${money(jobBalance(j))}</p>${j.parts?`<p><b>Parts:</b> ${esc(j.parts)}</p>`:''}${compact?'':`<div class="actions no-print"><button class="btn small secondary" onclick="editJob('${j.id}')">Edit</button><button class="btn small" onclick="showBill('${j.id}')">Bill / Print</button><button class="btn small green" onclick="shareStatus('${j.id}')">WhatsApp</button><button class="btn small danger" onclick="deleteJob('${j.id}')">Delete</button></div>`}</div>`}
+function renderJobs(){let q=(document.getElementById('jobSearch').value||'').toLowerCase();let jobs=read('jobs').filter(j=>Object.values(j).some(v=>String(v??'').toLowerCase().includes(q)));document.getElementById('jobRecords').innerHTML=jobs.map(j=>jobCard(j)).join('')||'<div class="empty">No matching jobs.</div>';renderDashboard()}
+document.getElementById('jobSearch').addEventListener('input',renderJobs);
+const jobFields={customer:'custName',phone:'custPhone',address:'custAddress',brand:'tvBrand',model:'tvModel',size:'tvSize',serial:'tvSerial',received:'dateReceived',expected:'dateExpected',status:'jobStatus',fault:'jobFault',estimate:'jobEstimate',final:'jobFinal',paid:'jobPaid',delivered:'dateDelivered',parts:'jobParts',notes:'jobNotes'};
+function clearJobForm(){document.getElementById('jobForm').reset();document.getElementById('jobEditId').value='';document.getElementById('jobFormTitle').textContent='New TV Service Entry';document.getElementById('dateReceived').value=today();document.getElementById('jobPaid').value=0}
+document.getElementById('clearJob').addEventListener('click',clearJobForm);
+document.getElementById('jobForm').addEventListener('submit',e=>{e.preventDefault();let jobs=read('jobs'),id=document.getElementById('jobEditId').value;let data={};for(let k in jobFields)data[k]=document.getElementById(jobFields[k]).value.trim();if(+data.paid>+data.final&&data.final!==''){if(!confirm('Paid amount is higher than final amount. Save anyway?'))return}
+if(id){jobs=jobs.map(j=>j.id===id?{...j,...data}:j)}else{data.id='SH-'+new Date().getFullYear().toString().slice(-2)+'-'+String(Date.now()).slice(-6);jobs.unshift(data)}save('jobs',jobs);clearJobForm();renderJobs();alert('Service record saved.')});
+function editJob(id){let j=read('jobs').find(j=>j.id===id);if(!j)return;document.getElementById('jobEditId').value=id;for(let k in jobFields)document.getElementById(jobFields[k]).value=j[k]??'';document.getElementById('jobFormTitle').textContent='Edit Service · '+id;tab('jobs');window.scrollTo({top:0,behavior:'smooth'})}
+function deleteJob(id){if(confirm('Delete service record '+id+'?')){save('jobs',read('jobs').filter(j=>j.id!==id));renderJobs()}}
+function showBill(id){let j=read('jobs').find(j=>j.id===id);if(!j)return;let balance=jobBalance(j);document.getElementById('billContent').innerHTML=`<div style="border:2px solid #123c65;padding:16px;font-family:Arial"><h1 style="text-align:center;margin:4px">Srihari Electronics</h1><p style="text-align:center">TV Repair & Service</p><hr><h2>Service Receipt / Invoice</h2><p><b>Service ID:</b> ${esc(j.id)} <b>Date:</b> ${esc(j.received||today())}</p><p><b>Customer:</b> ${esc(j.customer)} · <b>Mobile:</b> ${esc(j.phone)}</p><p><b>Address:</b> ${esc(j.address)}</p><p><b>TV:</b> ${esc(j.brand)} ${esc(j.model)} · ${esc(j.size)} inch · Serial ${esc(j.serial)}</p><p><b>Complaint:</b> ${esc(j.fault)}</p><p><b>Parts Used:</b> ${esc(j.parts)}</p><table style="width:100%;border-collapse:collapse"><tr><td style="padding:8px;border-bottom:1px solid #ccc">Estimated Amount</td><td style="text-align:right">${money(j.estimate)}</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ccc">Final Service Amount</td><td style="text-align:right">${money(j.final)}</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ccc">Paid</td><td style="text-align:right">${money(j.paid)}</td></tr><tr><td style="padding:8px"><b>Balance Due</b></td><td style="text-align:right"><b>${money(balance)}</b></td></tr></table><p><b>Status:</b> ${esc(j.status)} · <b>Delivery:</b> ${esc(j.delivered||j.expected||'—')}</p><p style="margin-top:35px">Customer Signature: _____________________</p><p style="text-align:center;margin-top:28px">Thank you for choosing Srihari Electronics!</p></div>`;document.getElementById('billModal').classList.add('show');document.getElementById('billWhatsApp').onclick=()=>shareStatus(id)}
+function closeBill(){document.getElementById('billModal').classList.remove('show')}
+function shareStatus(id){let j=read('jobs').find(j=>j.id===id);if(!j)return;let message=`Srihari Electronics - TV Service Update\nService ID: ${j.id}\nCustomer: ${j.customer}\nTV: ${j.brand} ${j.model} ${j.size||''} inch\nStatus: ${j.status}\nEstimate: ${money(j.estimate)}\nFinal Amount: ${money(j.final)}\nPaid: ${money(j.paid)}\nBalance: ${money(jobBalance(j))}\nExpected Delivery: ${j.expected||'Not set'}\nThank you!`;let phone=String(j.phone||'').replace(/\D/g,'');let url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);window.open(url,'_blank')}
+function renderStock(){let q=(document.getElementById('stockSearch').value||'').toLowerCase();let list=read('stock').filter(s=>(s.name+' '+s.code+' '+s.supplier).toLowerCase().includes(q));let rows=list.map((s,i)=>{let qty=Number(s.opening||0)+Number(s.in||0)-Number(s.out||0);return `<tr><td>${esc(s.name)}</td><td>${esc(s.code)}</td><td>${s.opening}</td><td>${s.in}</td><td>${s.out}</td><td><b>${qty}</b>${qty<=Number(s.alert||0)?' ⚠':''}</td><td>${money(s.cost)}</td><td>${esc(s.supplier)}</td><td><button class="btn small danger" onclick="deleteStock('${s.id}')">Delete</button></td></tr>`}).join('');document.getElementById('stockTable').innerHTML=`<table><thead><tr><th>Part</th><th>Code</th><th>Opening</th><th>In</th><th>Used</th><th>Available</th><th>Cost</th><th>Supplier</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="empty">No stock entries.</td></tr>'}</tbody></table>`}
+document.getElementById('stockSearch').addEventListener('input',renderStock);
+document.getElementById('stockForm').addEventListener('submit',e=>{e.preventDefault();let stock=read('stock'),name=document.getElementById('stockName').value.trim(),code=document.getElementById('stockCode').value.trim();let existing=stock.find(s=>s.name.toLowerCase()===name.toLowerCase()&&s.code===code);let item={name,code,opening:+document.getElementById('stockOpening').value||0,in:+document.getElementById('stockIn').value||0,out:+document.getElementById('stockOut').value||0,cost:+document.getElementById('stockCost').value||0,supplier:document.getElementById('stockSupplier').value,alert:+document.getElementById('stockAlert').value||0,notes:document.getElementById('stockNotes').value};if(existing){existing.in+=item.in;existing.out+=item.out;existing.cost=item.cost||existing.cost;existing.supplier=item.supplier||existing.supplier;existing.alert=item.alert;existing.notes=item.notes||existing.notes}else{item.id='PART-'+Date.now();stock.push(item)}save('stock',stock);e.target.reset();renderStock();alert('Stock entry saved.')});
+function deleteStock(id){if(confirm('Remove this stock record?')){save('stock',read('stock').filter(s=>s.id!==id));renderStock()}}
+function renderAccounts(){let a=read('accounts'),income=a.filter(x=>x.type==='Income').reduce((n,x)=>n+Number(x.amount||0),0),expense=a.filter(x=>x.type==='Expense').reduce((n,x)=>n+Number(x.amount||0),0);document.getElementById('accountMetrics').innerHTML=[metricCard('Total Income',money(income)),metricCard('Total Expenses',money(expense)),metricCard('Net',money(income-expense)),metricCard('Transactions',a.length)].join('');document.getElementById('accountTable').innerHTML=`<table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Service ID</th><th>Amount</th><th>Mode</th><th>Notes</th><th></th></tr></thead><tbody>${a.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.category)}</td><td>${esc(x.jobid)}</td><td>${money(x.amount)}</td><td>${esc(x.mode)}</td><td>${esc(x.notes)}</td><td><button class="btn small danger" onclick="deleteAccount('${x.id}')">×</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No transactions yet.</td></tr>'}</tbody></table>`}
+document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();let a=read('accounts');a.push({id:'TX-'+Date.now(),type:document.getElementById('accountType').value,amount:+document.getElementById('accountAmount').value,date:document.getElementById('accountDate').value,category:document.getElementById('accountCategory').value,jobid:document.getElementById('accountJobId').value,mode:document.getElementById('accountMode').value,notes:document.getElementById('accountNotes').value});save('accounts',a);e.target.reset();document.getElementById('accountDate').value=today();renderAccounts()});
+function deleteAccount(id){if(confirm('Delete this transaction?')){save('accounts',read('accounts').filter(x=>x.id!==id));renderAccounts()}}
+function csvDownload(filename,rows){let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.getElementById('backupBtn').addEventListener('click',()=>{let data={app:'Srihari Electronics TV Service Manager',version:3,created:new Date().toISOString(),jobs:read('jobs'),stock:read('stock'),accounts:read('accounts')};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Srihari_Electronics_Backup_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+document.getElementById('csvBtn').addEventListener('click',()=>{let j=read('jobs'),keys=['id','customer','phone','address','brand','model','size','serial','received','expected','status','fault','estimate','final','paid','delivered','parts','notes'];csvDownload('Srihari_Service_Jobs.csv',[keys,...j.map(x=>keys.map(k=>x[k]))])});
+document.getElementById('accountsCsvBtn').addEventListener('click',()=>{let a=read('accounts'),keys=['date','type','amount','category','jobid','mode','notes'];csvDownload('Srihari_Transactions.csv',[keys,...a.map(x=>keys.map(k=>x[k]))])});
+document.getElementById('importFile').addEventListener('change',e=>{let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.jobs)||!Array.isArray(d.stock)||!Array.isArray(d.accounts))throw Error('Backup format not recognized');if(!confirm('Import will replace current app data. Continue?'))return;save('jobs',d.jobs);save('stock',d.stock);save('accounts',d.accounts);renderAll();alert('Backup restored successfully.')}catch(err){alert('Backup import failed: '+err.message)}e.target.value=''};reader.readAsText(file)});
+function renderAll(){renderJobs();renderStock();renderAccounts()}
+document.getElementById('dateReceived').value=today();document.getElementById('accountDate').value=today();
+renderAll();
+</script>
+</body>
+</html>
