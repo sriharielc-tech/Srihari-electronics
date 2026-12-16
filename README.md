@@ -4,7 +4,7 @@ Android WebView wrapper for the Srihari Electronics TV Service Manager HTML app.
 
 ## Build
 
-GitHub Actions runs on pushes to `main` or manually from Actions > Build Android APK > Run workflow. Download the `SrihariElectronics-debug-apk` artifact and extract `app-debug.apk`.
+GitHub Actions builds on pushes to `main` or manually from Actions > Build Srihari Electronics APK > Run workflow. It extracts the Android project from `Srihari_Electronics_Android_V2_1.zip` and uploads the `SrihariElectronics-APK` artifact containing `app-debug.apk`.
 
 ## Data
 
