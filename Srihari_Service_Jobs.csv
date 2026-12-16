@@ -1,0 +1,12 @@
+﻿"id","customer","phone","address","brand","model","size","serial","received","expected","status","fault","estimate","final","paid","delivered","parts","notes"
+"SH-26-269462","Veerayan","8508652105","","Samsung","UA40EH5300","40","","2026-12-15","","Repairing","Display","2700","","0","","",""
+"SH-26-719228","Denashkumar","+919629297374","","Sony","43x7000E","43","","2026-12-15","2026-12-16","Ready","Display","15000","14500","0","","Boe new display",""
+"SH-26-702080","Rajandran","+919751787195","Manangadu","Sony","","40","","2026-11-26","","Pending","Mb fault","","","0","","","Without mother board 
+& Only for display check"
+"SH-26-564278","RK MANI","+91 90478 29678","Mechanic","Boe& st","","32","","2026-12-09","2026-12-19","Repairing","Boe cof fault 
+St cof fault","3000","","0","2026-12-19","Boe 2 new cof
+St 1 new cof",""
+"SH-26-343749","Manikandan","7708205504","","China sony","","43","","2026-12-04","2026-12-04","Delivered","Display broken","11500","11000","11000","2026-12-04","New 43 FHD DISPLAY BY THIRUPATHI","No warranty"
+"SH-26-045205","Chandra","9788771234","","Samsung","","32","","2026-12-04","2026-12-11","Delivered","Display","2000","1800","1800","2026-12-11","Boe 2 cof
+Tcon","Bonding"
+"SH-26-313930","Chandrakumar","9751086301","","Lg","","32","","2026-12-03","2026-12-15","Ready","Display","1000","","0","2026-12-15","New Saide cof",""
