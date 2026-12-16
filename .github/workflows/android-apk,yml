@@ -1,10 +1,11 @@
 
-name: Build Android APK
+name: Build Srihari Electronics APK
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -12,38 +13,52 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      # 1. Download project
+      - name: Checkout source
         uses: actions/checkout@v4
 
+      # 2. Install Java 17
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-   
+      # 3. Setup Android SDK
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
+      # 4. Install required Android packages
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Install SDK
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-
+      # 5. Setup Gradle
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      # 6. Check Android project
+      - name: Check project files
+        run: |
+          pwd
+          ls -la
+          ls -la srihari_android
+          ls -la srihari_android/app
+          test -f srihari_android/app/build.gradle || test -f srihari_android/app/build.gradle.kts
+
+      # 7. Build APK
+      - name: Build Srihari APK
         working-directory: srihari_android
         run: gradle assembleDebug
 
+      # 8. Upload APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SrihariElectronics-debug-apk
+          name: SrihariElectronics-APK
           path: srihari_android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
